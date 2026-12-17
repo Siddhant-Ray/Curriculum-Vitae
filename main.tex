@@ -3,9 +3,9 @@
 \input{styles/cv-preamble.tex}
 \geometry{top=1cm,bottom=1cm}
 % Keep the full CV on two pages with consistent, compact section spacing.
-\titlespacing*{\section}{0pt}{6pt}{3pt}
-\renewcommand{\arraystretch}{0.92}
-\renewcommand{\publicationsep}{2.5pt}
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+\renewcommand{\arraystretch}{0.90}
+\renewcommand{\publicationsep}{2pt}
 \begin{document}
 \input{sections/contact-header.tex}
 \input{sections/education.tex}
@@ -14,13 +14,20 @@
 \experienceentriesfalse
 \begingroup
 \let\cvitem\publicationitem
+% Tighten only this long title's letter spacing, retaining its font size.
+\let\standardpublicationtitle\mytitle
+\renewcommand{\mytitle}[2]{%
+  \ifstrequal{#1}{https://arxiv.org/abs/2608.01526}
+    {\textls[-25]{\standardpublicationtitle{#1}{#2}}}
+    {\standardpublicationtitle{#1}{#2}}%
+}
 \input{sections/publications.tex}
 \endgroup
 % Short entries use one row, while education and experience keep two levels.
 \compactentriestrue
 \begingroup
 % Match the talks: bold title/date, then smaller italic venue/location.
-\renewcommand{\cventry}[7][2pt]{%
+\renewcommand{\cventry}[7][0pt]{%
   \par\needspace{2\baselineskip}%
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}
     \textbf{#3} & #2 \\

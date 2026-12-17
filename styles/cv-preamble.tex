@@ -107,7 +107,8 @@
   \def\authorlist{#1}%
   \patchcmd{\authorlist}{\textbf{Siddhant} \textbf{Ray}}{\textbf{Siddhant Ray}}{}{}%
   \let\textbf\underline
-  \authorlist\par
+  % Reuse the trailing-period cleanup without changing initials within names.
+  \expandafter\publicationtitle\expandafter{\authorlist}\par
   \endgroup
 }
 % The shared style emits authors, title, then venue separated by newblock.

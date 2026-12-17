@@ -36,7 +36,7 @@
 \newsavebox{\resumeleft}
 % Keep the full bibliography automatic, omitting only mMTC from this resume.
 \ExplSyntaxOn
-\NewDocumentCommand{\resumepublication}{O{5pt}mm}{
+\NewDocumentCommand{\resumepublication}{O{0pt}mm}{
   \tl_set:Nx \l_tmpa_tl {\tl_to_str:n {#3}}
   \exp_args:NV \str_if_in:nnF \l_tmpa_tl {10.1504/ijmndi.2020.112622}
     {\publicationitem[#1]{#2}{#3}}
@@ -58,9 +58,14 @@
   \let\cvitem\resumepublication
   \input{sections/publications.tex}
   \par\vspace{4pt}
-  \titlespacing*{\section}{0pt}{11pt}{4pt}
+  \titlespacing*{\section}{0pt}{7pt}{3pt}
   % Select awards from the shared CV content, retaining its wording and order.
-  {\NewCommandCopy\resumeawardentry\cventry
+  {\newcommand{\resumeawardentry}[7][3pt]{%
+     \textbf{#3}\hfill {\fontsize{7.5}{9}\selectfont #2}\par
+     {\fontsize{8.5}{10}\selectfont\itshape
+       #4\ifstrempty{#5}{}{\ifstrempty{#4}{}{, }#5}\par}%
+     \addvspace{#1}%
+   }
    \renewcommand{\cventry}[7][3pt]{%
      \ifboolexpr{test {\ifstrequal{#3}{I-Corps Cohort}} or
        test {\ifstrequal{#3}{Best Paper Award}} or
